@@ -17,8 +17,8 @@
       <div class="list-container mx-auto px-4 sm:px-8">
         <div class="relative min-h-[400px]">
 
-          {{/* 标题区域 - 移除了 animate-fade-in-up */}}
-          <div class="mb-8 sm:mb-10 text-center mt-4 sm:mt-8">
+          {{/* 标题区域 - 与技术专栏、Year 保持统一顶距与间距 */}}
+          <div class="mb-6 sm:mb-8 text-center">
             <span class="inline-block px-5 py-2 rounded-full bg-brand/5 text-brand font-bold text-xl sm:text-2xl border border-brand/10 font-averia">
                 {{ if eq .Data.Singular "category" }}#{{ else }}🏷{{ end }} {{ .Title }}
             </span>

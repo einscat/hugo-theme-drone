@@ -92,18 +92,18 @@ export function initSearch() {
       const highlightedSnippet = highlightText(rawSnippet, query);
 
       return `
-        <a href="${item.permalink}" class="group block relative pl-5 sm:pl-8 border-l-2 border-dashed border-black/5 hover:border-brand/30 transition-colors duration-300 mb-5 sm:mb-6 no-underline">
+        <a href="${item.permalink}" class="group block w-full min-w-0 relative pl-5 sm:pl-8 border-l-2 border-dashed border-black/5 hover:border-brand/30 transition-colors duration-300 mb-5 sm:mb-6 no-underline">
           <span class="absolute -left-[9px] top-5 sm:top-6 w-4 h-4 rounded-full bg-white border-2 border-secondary/20 group-hover:border-brand group-hover:bg-brand/10 transition-colors box-content"></span>
-          <div class="p-4 sm:p-6 bg-white/40 backdrop-blur-md rounded-2xl border border-white/60 shadow-sm hover:shadow-md hover:bg-white/60 transition-all duration-300">
-            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-4 mb-2">
-              <h3 class="text-base sm:text-xl font-bold text-primary group-hover:text-brand transition-colors font-averia leading-snug">
+          <div class="w-full min-w-0 overflow-hidden p-4 sm:p-6 bg-white/40 backdrop-blur-md rounded-2xl border border-white/60 shadow-sm hover:shadow-md hover:bg-white/60 transition-all duration-300">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-4 mb-2 min-w-0">
+              <h3 class="min-w-0 break-words [overflow-wrap:anywhere] text-base sm:text-xl font-bold text-primary group-hover:text-brand transition-colors font-averia leading-snug">
                 ${highlightedTitle}
               </h3>
               <span class="text-xs font-mono text-secondary/50 bg-white/50 px-2 py-0.5 sm:py-1 rounded-md shrink-0 self-start">
                 ${item.date}
               </span>
             </div>
-            <p class="text-secondary/80 text-sm leading-relaxed mb-4 line-clamp-2">
+            <p class="text-secondary/80 text-sm leading-relaxed mb-4 line-clamp-2 break-words [overflow-wrap:anywhere]">
               ${highlightedSnippet}
             </p>
             ${renderTags(item.tags)}

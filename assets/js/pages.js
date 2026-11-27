@@ -13,6 +13,17 @@ export function initPages() {
   pagesAbort = new AbortController();
   const { signal } = pagesAbort;
 
+  // 0. 首页头像问候语 (支持首次加载及 PJAX 无刷新返回首页时自动更新)
+  const greetingEl = document.getElementById('greeting-text');
+  if (greetingEl) {
+    const hour = new Date().getHours();
+    let greeting = 'Good Night';
+    if (hour >= 6 && hour < 12) greeting = 'Good Morning';
+    else if (hour >= 12 && hour < 18) greeting = 'Good Afternoon';
+    else if (hour >= 18 && hour < 22) greeting = 'Good Evening';
+    greetingEl.textContent = greeting;
+  }
+
   // 1. 画意 (photos.md) 照片灯箱预览
   const photoImgs = document.querySelectorAll('.photo-item img');
   const lightboxOverlay = document.getElementById('lightbox-overlay');

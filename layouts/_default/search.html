@@ -9,22 +9,22 @@
   {{ partial "posts/left-tab-nav.html" . }}
 
   <div class="flex-1 w-full relative overflow-hidden" data-pjax-body>
-    <div id="scroll-container" class="absolute inset-0 w-full h-full overflow-y-auto no-scrollbar scroll-smooth pt-2 pb-24">
+    <div id="scroll-container" class="absolute inset-0 w-full h-full overflow-y-auto overflow-x-hidden no-scrollbar scroll-smooth pt-2 pb-24">
 
       {{/* 移动端/窄屏导航 (Mobile Tabs) */}}
       {{ partial "posts/mobile-tab-nav.html" . }}
 
       <div class="list-container mx-auto px-4 sm:px-8">
-        <div class="relative min-h-[400px]">
+        <div class="relative min-h-[400px] w-full min-w-0">
 
-          <div class="mb-10 text-center mt-8">
+          <div class="mb-6 sm:mb-8 text-center">
                         <span class="inline-block px-5 py-2 rounded-full bg-brand/5 text-brand font-bold text-2xl border border-brand/10 font-averia">
                             Search
                         </span>
           </div>
 
           {{/* Search Input */}}
-          <div class="w-full mb-12">
+          <div class="w-full mb-6 sm:mb-8">
             <div class="max-w-3xl mx-auto">
               <div class="relative w-full group">
                 <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
@@ -46,7 +46,7 @@
           </div>
 
           {{/* Results */}}
-          <div id="search-results" class="w-full grid gap-4">
+          <div id="search-results" class="w-full min-w-0 grid grid-cols-1 gap-4">
             <div class="text-center py-20 opacity-50">
               <p class="text-secondary/30 font-averia text-lg">Type something to start searching</p>
             </div>

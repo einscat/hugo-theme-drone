@@ -19,16 +19,3 @@
 
     <div class="absolute -z-10 inset-0 bg-gradient-to-br from-white/40 to-transparent rounded-[inherit] pointer-events-none"></div>
 </div>
-
-<script>
-    (function() {
-        const hour = new Date().getHours();
-        let greeting = 'Good Night';
-        if (hour >= 6 && hour < 12) greeting = 'Good Morning';
-        else if (hour >= 12 && hour < 18) greeting = 'Good Afternoon';
-        else if (hour >= 18 && hour < 22) greeting = 'Good Evening';
-
-        const el = document.getElementById('greeting-text');
-        if(el) el.innerText = greeting;
-    })();
-</script>
