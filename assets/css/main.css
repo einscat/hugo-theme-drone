@@ -6,7 +6,7 @@
    ========================================= */
 @theme {
   /* 字体 */
-  --font-averia: 'Averia Gruesa Libre', sans-serif;
+  --font-averia: 'Averia Gruesa Libre', 'ZCOOL XiaoWei', 'PingFang SC', sans-serif;
   --font-sans: 'PingFang SC', -apple-system, system-ui, sans-serif;
 
   /* 站点配色 */

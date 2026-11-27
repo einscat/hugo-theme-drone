@@ -52,7 +52,7 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
-    --font-averia: 'Averia Gruesa Libre', sans-serif;
+    --font-averia: 'Averia Gruesa Libre', 'ZCOOL XiaoWei', 'PingFang SC', sans-serif;
     --color-brand: #c05b4d;
     --color-brand-secondary: #FCC841;
     --color-primary: #4E3F42;
