@@ -2059,12 +2059,12 @@
   content: "";
   position: absolute;
   left: 0;
-  right: 0;
   bottom: 0;
+  width: min(140px, 60%);
   height: 1px;
   border-bottom: 1px dashed rgba(192, 91, 77, 0.35);
-  -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 30%, transparent 100%);
   pointer-events: none;
 }
 
