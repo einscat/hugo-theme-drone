@@ -7,6 +7,8 @@
 
   {{ partial "posts/left-tab-nav.html" . }}
 
+  {{ partial "posts/right-toc-nav.html" . }}
+
   <div class="flex-1 w-full flex flex-col overflow-hidden" data-pjax-body>
     <div class="flex-1 w-full overflow-y-auto no-scrollbar scroll-smooth" id="scroll-container">
       <div class="article-container pt-8 pb-24">
@@ -48,8 +50,6 @@
             </div>
           </article>
         </main>
-
-        {{ partial "posts/right-toc-nav.html" . }}
       </div>
     </div>
   </div>

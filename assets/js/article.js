@@ -100,6 +100,39 @@ export function initArticle() {
   });
 
   const headings = document.querySelectorAll('.layout-content h2, .layout-content h3, .layout-content h4');
+  function keepTocLinkInView(activeLink) {
+    const tocBox = activeLink && activeLink.closest('.sidebar-toc');
+    if (!tocBox) return;
+    const offsetTop = activeLink.offsetTop;
+    const boxHeight = tocBox.clientHeight;
+    const linkHeight = activeLink.offsetHeight;
+    const curTop = tocBox.scrollTop;
+    if (offsetTop < curTop + 20) {
+      tocBox.scrollTo({ top: Math.max(0, offsetTop - 28), behavior: 'smooth' });
+    } else if (offsetTop + linkHeight > curTop + boxHeight - 20) {
+      tocBox.scrollTo({ top: offsetTop - boxHeight + linkHeight + 28, behavior: 'smooth' });
+    }
+  }
+
+  // 点击目录项时平滑定位至对应章节（仅滚动正文容器 #scroll-container）
+  tocLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('#') || !scrollContainer) return;
+      const targetId = decodeURIComponent(href.slice(1));
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      e.preventDefault();
+      const containerTop = scrollContainer.getBoundingClientRect().top;
+      const targetTop = targetEl.getBoundingClientRect().top;
+      const nextScrollTop = scrollContainer.scrollTop + (targetTop - containerTop) - 20;
+      scrollContainer.scrollTo({ top: Math.max(0, nextScrollTop), behavior: 'smooth' });
+      tocLinks.forEach((l) => l.classList.remove('active'));
+      link.classList.add('active');
+      keepTocLinkInView(link);
+    }, { signal });
+  });
+
   if (tocLinks.length > 0 && headings.length > 0) {
     tocObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -107,54 +140,21 @@ export function initArticle() {
           const id = entry.target.getAttribute('id');
           tocLinks.forEach((link) => link.classList.remove('active'));
           const activeLink = document.querySelector(`.sidebar-toc a[href="#${CSS.escape(id)}"]`);
-          if (activeLink) activeLink.classList.add('active');
+          if (activeLink) {
+            activeLink.classList.add('active');
+            keepTocLinkInView(activeLink);
+          }
         }
       });
     }, {
       root: scrollContainer,
-      rootMargin: '-100px 0px -70% 0px',
+      rootMargin: '-60px 0px -70% 0px',
       threshold: 0
     });
     headings.forEach((heading) => tocObserver.observe(heading));
   }
 
-  // 3. 目录宽度拖拽
-  const handle = document.querySelector('.sidebar-resize-handle');
-  const sidebar = document.querySelector('.sidebar-inner');
-  if (handle && sidebar) {
-    let isResizing = false;
-    let startX = 0;
-    let startWidth = 0;
-
-    function doDrag(e) {
-      if (!isResizing) return;
-      const width = startWidth + (e.clientX - startX);
-      if (width >= 180 && width <= 600) {
-        sidebar.style.width = `${width}px`;
-      }
-    }
-
-    function stopDrag() {
-      if (!isResizing) return;
-      isResizing = false;
-      document.documentElement.removeEventListener('mousemove', doDrag, false);
-      document.documentElement.removeEventListener('mouseup', stopDrag, false);
-      document.body.style.userSelect = '';
-      handle.classList.remove('resizing');
-    }
-
-    handle.addEventListener('mousedown', (e) => {
-      isResizing = true;
-      startX = e.clientX;
-      startWidth = parseInt(document.defaultView.getComputedStyle(sidebar).width, 10);
-      document.documentElement.addEventListener('mousemove', doDrag, false);
-      document.documentElement.addEventListener('mouseup', stopDrag, false);
-      document.body.style.userSelect = 'none';
-      handle.classList.add('resizing');
-    }, { signal });
-  }
-
-  // 4. 文章图片放大 (Lightbox)
+  // 3. 文章图片放大 (Lightbox)
   const overlay = document.getElementById('lightbox-overlay');
   if (overlay) {
     const images = document.querySelectorAll('.layout-content img');

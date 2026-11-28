@@ -218,14 +218,22 @@ import { initPages, destroyPages } from './pages.js';
         }
       }
 
-      // 同步左侧返回按钮 (书架无，读书笔记详情有)
+      // 同步左侧返回按钮与右侧固定目录 (书架无，读书笔记详情有)
       const curLeftNav = curShell.querySelector('.left-tab-nav');
       const nextLeftNav = nextShell.querySelector('.left-tab-nav');
       if (curLeftNav) curLeftNav.remove();
-      if (nextLeftNav) {
-        const headerWrapper = curShell.querySelector('[data-pjax-header]');
-        if (headerWrapper) {
-          headerWrapper.insertAdjacentElement('afterend', document.importNode(nextLeftNav, true));
+      const curRightToc = curShell.querySelector('.right-toc-nav');
+      const nextRightToc = nextShell.querySelector('.right-toc-nav');
+      if (curRightToc) curRightToc.remove();
+
+      const headerWrapper = curShell.querySelector('[data-pjax-header]');
+      if (headerWrapper) {
+        let anchor = headerWrapper;
+        if (nextLeftNav) {
+          anchor = anchor.insertAdjacentElement('afterend', document.importNode(nextLeftNav, true));
+        }
+        if (nextRightToc) {
+          anchor.insertAdjacentElement('afterend', document.importNode(nextRightToc, true));
         }
       }
 

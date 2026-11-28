@@ -12,7 +12,7 @@
     {{ partial "header.html" . }}
   </div>
 
-  {{/* 2. 读书笔记详情页：左侧显示与「笔记」完全一致的圆形返回书架按钮 */}}
+  {{/* 2. 读书笔记详情页：左侧显示返回书架按钮，右侧固定目录导航 */}}
   {{ if not $isBookshelfPage }}
   <div class="left-tab-nav">
     <aside class="flex flex-col items-center gap-2 p-2 rounded-full
@@ -31,6 +31,7 @@
       </a>
     </aside>
   </div>
+  {{ partial "posts/right-toc-nav.html" . }}
   {{ end }}
 
   {{/* 3. 主体区域（与行知路、笔记列表/详情页 100% 统一宽度） */}}
@@ -88,7 +89,6 @@
             </div>
           </article>
         </main>
-        {{ partial "posts/right-toc-nav.html" . }}
         {{ end }}
 
         <div class="h-24"></div>
