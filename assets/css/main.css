@@ -2046,12 +2046,26 @@
 }
 
 .sidebar-header {
+  position: relative;
   font-weight: 700;
   color: var(--color-brand);
   margin-bottom: 10px;
-  padding-bottom: 4px;
+  padding-bottom: 8px;
   font-size: 0.9rem;
   letter-spacing: 0.02em;
+}
+
+.sidebar-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  border-bottom: 1px dashed rgba(192, 91, 77, 0.35);
+  -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 45%, transparent 100%);
+  pointer-events: none;
 }
 
 /* TOC 链接层级样式 */
